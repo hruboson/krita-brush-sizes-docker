@@ -49,12 +49,6 @@ class BrushSizesMatrixDocker(DockWidget):
     # default override method
     def canvasChanged(self, canvas):
         pass
-    def setGeometry(self, rect):
-        super().setGeometry(rect)
-        height = self._do_layout(rect, False)
-        parent = self.parentWidget()
-        if parent is not None and parent.minimumHeight() != height:
-            parent.setMinimumHeight(height)
 
     def run_action(self, name):
         action = Krita.instance().action(name)

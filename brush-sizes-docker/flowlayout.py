@@ -33,14 +33,17 @@ class FlowLayout(QLayout):
 
         return None
 
+    def expandingDirections(self):
+        try:
+            return Qt.Orientations() # PyQt5: empty flag set
+        except AttributeError:
+            return Qt.Orientation(0) # fallback
+
     def takeAt(self, index):
         if 0 <= index < len(self._item_list):
             return self._item_list.pop(index)
 
         return None
-
-    def expandingDirections(self):
-        return Qt.Orientation(0)
 
     def hasHeightForWidth(self):
         return True
